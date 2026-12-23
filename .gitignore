@@ -1,0 +1,131 @@
+# 本地配置（含 API Key，勿提交）
+stock_gui.ini
+# 用户手动画线（右键直线 / Ctrl+左键方框）本地存档，不入仓
+user_drawings.json
+# 本地缓存数据库
+stock_cache.db
+stock_cache.db-*
+# 新存储层（DuckDB / Parquet 导出）
+data/
+# 新存储层（DuckDB / Parquet 导出）
+data/
+# 实验用独立快照库（大样本研究，避免与主库争用；由 STOCK_DB/--db 指定）
+stock_cache_lab.db
+stock_cache_lab.db-*
+# 运行日志 / 备份 / 字节码（含日志轮转：foo.log.1 / foo.log.2.gz）
+*.log
+*.log.*
+*.bak
+*.pkl
+__pycache__/
+*.py[cod]
+
+# 插件私有数据（交易记录等）
+plugins/_data/
+
+# factor_lab 中间缓存/结果（由 backtest_factor_ablation.py 生成，可重跑）
+research/factor_lab/
+*.npz
+# 回测图表产物（backtest_v61.py 自动生成，可重跑）
+research/charts/
+# 回测版本化产物目录（backtest_v61.py 每次运行新建；report/tables/charts，
+# 根目录仍保留 v61_report*.json/md 最新副本，明细随研究包分发，不入仓）
+research/backtest_v*/
+# 本地网页仪表盘与 GUI 单股回测留档（v61_dashboard.py 生成，可重跑）
+research/dashboard.html
+research/gui_backtests/
+
+# 全A消融逐股明细（>100MB，超出 GitHub 单文件上限；随 Release 资产 research_v6.1.zip 分发）
+research/strategy_ablation_per_stock*.json
+# 三档选型瘦身产物（tier_picks_from_ablation.py 生成，可由消融重跑）
+research/perstock_tier_picks.json
+# GUI 消融批量缓存（v6.2.2；四档全量 ~15MB，可由消融+选型脚本重跑）
+research/ablation_gui_cache.json
+# 全量消融进度快照（v6.5.6；运行时原子写，GUI/进度看板实时读取，可重跑）
+research/ablation_progress.json*
+# quant 每日消融数据（v7.4.2；ablation_quant.py 下载的原始 CSV/JSON + GUI 缓存）
+research/ablation_quant/
+
+# 回测统一规范运行目录（bt_common.py；消融/每只股导出等可重跑，
+# 根目录固定名「最新副本」按需入库，明细随研究包分发）
+research/ablation_v*/
+research/perstock_backtest_v*/
+# 每只股回测导出（数据工具生成，可重跑；规范产物在 research/perstock_backtest_v*/）
+reports/每只股回测_*
+
+# sm70x 外接算法（v7.3.0；v7.4.0 兼容 global_daily；v7.5.2 sm701/sm702
+# 全系列）：数据+模型目录放在仓库外（如桌面 sm701、sm702），本地只读接入，
+# 绝不入仓库；若误拷进仓库按目录/库文件一并忽略。
+# 适配层 external/sm701_ext.py 本身入库（无 sm70x 模型/数据）。
+/sm70*/
+/sm70*.db
+/sm70*.db-*
+/sm70*.txt
+
+# 私有因子/模型产物：即使被误拷到仓库其它层级也不入库
+**/sm70*/
+**/sm70*.db
+**/sm70*.db-*
+**/sm70*.txt
+# sm703 GGUF 本地自带（v7.5.66）：models/sm703/ 随项目在本地，
+# 1.1GB 超 GitHub 单文件 100MB 上限不入 git，tools/setup_sm703.py 导入
+*.gguf
+/models/
+**/features_tech.json
+**/prod_*_tech.txt
+**/valid_predictions*.csv*
+**/lgbm_train_backtest.py
+**/lgbm_model.txt
+# 多市场行情库（v7.4.0；默认读本地桌面目录 global_daily.db，只读）
+global_daily*.db
+crypto_daily*.db*
+crypto_hourly*.db*
+# 浏览器重复下载的 stock_cache (1).db 等
+stock_cache*.db
+stock_cache*.db-*
+
+# --- 标准 Python 忽略项 ---
+.env
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# --- 2026-09-13 上证冠军配置入库时的排除项 ---
+# ai-quant 已于 2026-09-25 拆分独立仓库（Languangxun/ai-quant），主库不再包含
+# 插件运行数据（交易记录/设置）
+_data/
+# 编辑器配置
+.obsidian/
+# 历史运行日志（保留 oneoff_results 结果）
+research/legacy/logs/
+# 超跌 GUI（本地私用，不入库/不随发布）
+stock_chaodi.ini
+stock_chaodi_gui.py
+
+# 旧四档批次归档（v6.2.3 档位重定名时移入；可重跑，不入仓）
+research/legacy_batches/
+
+# --- 2026-11-27 运行时临时文件（回填状态/进程pid/运行日志）---
+backfill_failed.json
+backfill_state.json
+backfill_tdx.pid
+logs/
+
+# 多维评分优化研究产物（backtest_composite_opt.py 可重跑；明细随研究包分发）
+research/composite_opt_v*/
+research/composite_opt_latest.json
+
+# 自动画线优化验证产物（backtest_autolines.py 可重跑）
+research/autolines_opt_v*/
+research/autolines_opt_latest.json

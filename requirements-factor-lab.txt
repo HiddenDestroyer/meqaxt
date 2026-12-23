@@ -1,0 +1,5 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# factor_lab 全A因子级消融所需依赖
+numpy>=2.0
+scipy>=1.11
+scikit-learn>=1.3
